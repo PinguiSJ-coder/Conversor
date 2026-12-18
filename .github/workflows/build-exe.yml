@@ -1,0 +1,28 @@
+name: Compilar .exe (Windows)
+
+on:
+  workflow_dispatch:      # botón "Run workflow" en la pestaña Actions
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python make_icon.py
+      - name: Empaquetar con PyInstaller
+        run: >
+          pyinstaller --noconfirm --clean --onefile --windowed
+          --name ConversorDeImagenes --icon icono.ico
+          --add-data "icono.ico;."
+          --exclude-module numpy --exclude-module unittest --exclude-module pydoc
+          app.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ConversorDeImagenes-exe
+          path: dist/ConversorDeImagenes.exe
