@@ -1,0 +1,31 @@
+CONVERSOR DE IMAGENES  (JFIF -> PNG / JPEG)
+===========================================
+
+USO (con el .exe ya compilado)
+1. Doble clic en ConversorDeImagenes.exe  (no hace falta instalar Python).
+2. "Agregar carpeta" (o "Agregar archivos"). Se cuentan las imagenes .jfif encontradas.
+   - "Incluir subcarpetas": busca tambien dentro de las carpetas internas.
+   - "Detectar tambien JPG, PNG...": para convertir otros formatos ademas de .jfif.
+3. Elegi PNG (sin perdida) o JPEG (calidad 95 a 100 %).
+4. Revisa la carpeta de destino (por defecto: <tu carpeta>\Convertidas). Se crea sola.
+5. "Convertir". Al terminar ves un resumen; si hubo fallos se guarda errores_*.txt.
+
+GARANTIAS
+- Los originales NUNCA se modifican, mueven ni borran.
+- Si el archivo de destino ya existe, no se pisa: se crea "nombre (1).png".
+- Se mantienen nombre y resolucion originales; solo cambia la extension.
+- JPEG: calidad 95-100 %, sin submuestreo de color (4:4:4).
+- Si un archivo esta danado, se informa y el resto del lote sigue normalmente.
+- Se respeta la rotacion EXIF de las fotos y el perfil de color ICC.
+- Al pasar a JPEG, la transparencia (si la hubiera) se compone sobre fondo blanco.
+
+COMO OBTENER EL .EXE (el .exe se compila en Windows)
+Opcion A - En tu PC:  instala Python 3.10+ (tildando "Add to PATH") y
+                      hace doble clic en build.bat. Resultado: dist\ConversorDeImagenes.exe
+Opcion B - Sin instalar nada: subi esta carpeta a un repositorio de GitHub y ejecuta la
+           accion "Compilar .exe (Windows)" (pestaña Actions). Descargas el .exe resultante.
+
+ARCHIVOS
+ app.py            interfaz grafica          core.py         logica de conversion
+ make_icon.py      genera icono.ico          requirements.txt dependencias
+ build.bat         compila el .exe           .github/        compilacion automatica
